@@ -183,7 +183,9 @@ TEST_CASE_FIXTURE(LogFixture, "Decryption of a corrupted packet succeeds without
   Aes128GcmMbedTls gcm_decryptor;
   gcm_decryptor.set_encryption_key(encryption_key);
   DlmsPacketDecryptor decryptor(gcm_decryptor, false);
-  REQUIRE(decryptor.decrypt_inplace({packet.data(), packet.size()}));
+  const auto telegram = decryptor.decrypt_inplace({packet.data(), packet.size()});
+  REQUIRE(telegram);
+  CHECK(telegram->full_content().ends_with("!7EF9\r\n"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Does not crash if decrypt_inplace is called without set_encryption_key") {

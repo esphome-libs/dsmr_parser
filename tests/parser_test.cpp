@@ -96,7 +96,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse all fields in the DSMR message corre
                     "1-0:73.7.0(0.987)\r\n"
                     "1-0:13.3.0(0.000)\r\n"
                     "1-0:0.8.2(00900*s)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -299,7 +299,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse Wh-based integers for FixedField (fa
   const auto& msg = "/ABC5MTR\r\n"
                     "\r\n"
                     "1-0:1.8.0(000441879*Wh)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -317,7 +317,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse TimestampedFixedField for gas_delive
   const auto& msg = "/DEF5MTR\r\n"
                     "\r\n"
                     "0-1:24.2.3(230101120000W)(00012.345*m3)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -331,44 +331,44 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse TimestampedFixedField for gas_delive
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Parses a telegram from 'Belgium Iskra IE.5 AIEG'") {
-  const auto& msg = "/ISK5\\2MIE5T-200\n\r"
-                    "0-0:96.1.4(3231313130)\n\r"
-                    "0-0:96.1.1(3938363835333435)\n\r"
-                    "0-0:1.0.0(261023133755S)\n\r"
-                    "1-0:1.8.1(000020.381*kWh)\n\r"
-                    "1-0:1.8.2(000089.794*kWh)\n\r"
-                    "1-0:1.8.3(000000.000*kWh)\n\r"
-                    "1-0:1.8.4(000000.000*kWh)\n\r"
-                    "1-0:1.8.5(000000.000*kWh)\n\r"
-                    "1-0:2.8.1(000000.000*kWh)\n\r"
-                    "1-0:2.8.2(000000.000*kWh)\n\r"
-                    "1-0:2.8.3(000000.000*kWh)\n\r"
-                    "1-0:2.8.4(000000.000*kWh)\n\r"
-                    "1-0:2.8.5(000000.000*kWh)\n\r"
-                    "0-0:96.14.0(0002)\n\r"
-                    "1-0:1.4.0(000.1*kW)\n\r"
-                    "1-0:1.6.0(006.4*kW)(261023051500)\n\r"
-                    "1-0:1.7.0(000.2*kW)\n\r"
-                    "1-0:2.7.0(000.0*kW)\n\r"
-                    "1-0:21.7.0(000.0*kW)\n\r"
-                    "1-0:22.7.0(000.0*kW)\n\r"
-                    "1-0:41.7.0(000.1*kW)\n\r"
-                    "1-0:42.7.0(000.0*kW)\n\r"
-                    "1-0:61.7.0(000.0*kW)\n\r"
-                    "1-0:62.7.0(000.0*kW)\n\r"
-                    "1-0:32.7.0(129.5*V)\n\r"
-                    "1-0:52.7.0(130.1*V)\n\r"
-                    "1-0:72.7.0(129.8*V)\n\r"
-                    "1-0:31.7.0(001.32*A)\n\r"
-                    "1-0:51.7.0(001.19*A)\n\r"
-                    "1-0:71.7.0(000.61*A)\n\r"
-                    "0-0:96.3.10(1)\n\r"
-                    "0-0:17.0.0(999.9*kVA)\n\r"
-                    "1-0:31.4.0(999*A)\n\r"
-                    "0-1:96.3.10(1)\n\r"
-                    "0-2:96.3.10(0)\n\r"
-                    "0-0:96.13.0()\n\r"
-                    "!";
+  const auto& msg = "/ISK5\\2MIE5T-200\r\n"
+                    "0-0:96.1.4(3231313130)\r\n"
+                    "0-0:96.1.1(3938363835333435)\r\n"
+                    "0-0:1.0.0(261023133755S)\r\n"
+                    "1-0:1.8.1(000020.381*kWh)\r\n"
+                    "1-0:1.8.2(000089.794*kWh)\r\n"
+                    "1-0:1.8.3(000000.000*kWh)\r\n"
+                    "1-0:1.8.4(000000.000*kWh)\r\n"
+                    "1-0:1.8.5(000000.000*kWh)\r\n"
+                    "1-0:2.8.1(000000.000*kWh)\r\n"
+                    "1-0:2.8.2(000000.000*kWh)\r\n"
+                    "1-0:2.8.3(000000.000*kWh)\r\n"
+                    "1-0:2.8.4(000000.000*kWh)\r\n"
+                    "1-0:2.8.5(000000.000*kWh)\r\n"
+                    "0-0:96.14.0(0002)\r\n"
+                    "1-0:1.4.0(000.1*kW)\r\n"
+                    "1-0:1.6.0(006.4*kW)(261023051500)\r\n"
+                    "1-0:1.7.0(000.2*kW)\r\n"
+                    "1-0:2.7.0(000.0*kW)\r\n"
+                    "1-0:21.7.0(000.0*kW)\r\n"
+                    "1-0:22.7.0(000.0*kW)\r\n"
+                    "1-0:41.7.0(000.1*kW)\r\n"
+                    "1-0:42.7.0(000.0*kW)\r\n"
+                    "1-0:61.7.0(000.0*kW)\r\n"
+                    "1-0:62.7.0(000.0*kW)\r\n"
+                    "1-0:32.7.0(129.5*V)\r\n"
+                    "1-0:52.7.0(130.1*V)\r\n"
+                    "1-0:72.7.0(129.8*V)\r\n"
+                    "1-0:31.7.0(001.32*A)\r\n"
+                    "1-0:51.7.0(001.19*A)\r\n"
+                    "1-0:71.7.0(000.61*A)\r\n"
+                    "0-0:96.3.10(1)\r\n"
+                    "0-0:17.0.0(999.9*kVA)\r\n"
+                    "1-0:31.4.0(999*A)\r\n"
+                    "0-1:96.3.10(1)\r\n"
+                    "0-2:96.3.10(0)\r\n"
+                    "0-0:96.13.0()\r\n"
+                    "!\r\n";
 
   ParsedData<identification, timestamp, active_energy_import_current_average_demand, active_energy_import_maximum_demand_running_month, power_delivered,
              message_long>
@@ -391,7 +391,7 @@ TEST_CASE_FIXTURE(LogFixture, "Parses a telegram from 'Belgium Iskra IE.5 AIEG'"
 TEST_CASE_FIXTURE(LogFixture, "Should parse integer units before a 12-character timestamp") {
   const auto& msg = "/ISK5\\2MIE5T-200\r\n"
                     "1-0:1.6.0(6400*W)(261023051500)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData<active_energy_import_maximum_demand_running_month> data;
 
   REQUIRE(DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true));
@@ -402,7 +402,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse integer units before a 12-character 
 TEST_CASE_FIXTURE(LogFixture, "Should reject invalid values and timestamps in value-first timestamped fields") {
   for (const auto* input : {"(invalid*kW)(261023051500)", "(006.4*kVA)(261023051500)", "(006.4*kW)", "(006.4*kW)(26102305150)", "(006.4*kW)(261023051500S)"}) {
     CAPTURE(input);
-    const auto msg = std::string("/ISK5\\2MIE5T-200\r\n1-0:1.6.0") + input + "\r\n!";
+    const auto msg = std::string("/ISK5\\2MIE5T-200\r\n1-0:1.6.0") + input + "\r\n!\r\n";
     ParsedData<active_energy_import_maximum_demand_running_month> data;
 
     REQUIRE_FALSE(DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false)));
@@ -413,7 +413,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should take the last value with LastFixedField (c
   const auto& msg = "/KFM5MTR\r\n"
                     "\r\n"
                     "0-0:98.1.0(1)(1-0:1.6.0)(1-0:1.6.0)(230201000000W)(230117224500W)(04.329*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -429,7 +429,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should detect duplicate fields") {
                     "\r\n"
                     "1-0:1.7.0(00.100*kW)\r\n"
                     "1-0:1.7.0(00.200*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -438,15 +438,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should detect duplicate fields") {
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Duplicate field"));
-  REQUIRE(log.contains("(00.200*kW)"));
+  REQUIRE(contains("Duplicate field"));
+  REQUIRE(contains("(00.200*kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should error on unknown field when unknown_error is true") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:2.7.0(00.000*kW)\r\n" // power_returned not part of ParsedData below
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification>
@@ -454,15 +454,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should error on unknown field when unknown_error 
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /*unknown_error=*/true);
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Unknown field"));
-  REQUIRE(log.contains("1-0:2.7.0(00.000*kW)"));
+  REQUIRE(contains("Unknown field"));
+  REQUIRE(contains("1-0:2.7.0(00.000*kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should report OBIS ID numbers over 255") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "256-0:1.7.0(00.100*kW)\r\n" // invalid OBIS (256)
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -471,15 +471,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should report OBIS ID numbers over 255") {
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Obis ID has number over 255"));
-  REQUIRE(log.contains("6-0:1.7.0(00.100*kW)"));
+  REQUIRE(contains("Obis ID has number over 255"));
+  REQUIRE(contains("6-0:1.7.0(00.100*kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should validate string length bounds (p1_version too short)") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-3:0.2.8(4)\r\n" // p1_version expects 2 chars
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -488,15 +488,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should validate string length bounds (p1_version 
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Invalid string length"));
-  REQUIRE(log.contains("4)"));
+  REQUIRE(contains("Invalid string length"));
+  REQUIRE(contains("4)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should validate string length bounds (p1_version too long)") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-3:0.2.8(123)\r\n" // p1_version expects 2 chars
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -505,15 +505,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should validate string length bounds (p1_version 
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Invalid string length"));
-  REQUIRE(log.contains("123)"));
+  REQUIRE(contains("Invalid string length"));
+  REQUIRE(contains("123)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should validate units for numeric fields") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(00.318*kVA)\r\n" // expects kW, not kVA
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -522,15 +522,15 @@ TEST_CASE_FIXTURE(LogFixture, "Should validate units for numeric fields") {
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing unit"));
-  REQUIRE(log.contains("kVA)"));
+  REQUIRE(contains("Missing unit"));
+  REQUIRE(contains("kVA)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should report missing closing parenthesis for StringField") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-3:0.2.8(40\r\n" // missing ')'
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -539,14 +539,14 @@ TEST_CASE_FIXTURE(LogFixture, "Should report missing closing parenthesis for Str
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Last dataline not CRLF terminated"));
+  REQUIRE(contains("Last dataline not CRLF terminated"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Should compute FixedField with decimals and millivolt int_unit correctly") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:32.7.0(230.1*V)\r\n" // voltage_l1 (V / mV)
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -562,7 +562,7 @@ TEST_CASE_FIXTURE(LogFixture, "all_present() should reflect presence of all requ
     const auto& msg = "/AAA5MTR\r\n"
                       "\r\n"
                       "1-0:1.7.0(00.123*kW)\r\n"
-                      "!";
+                      "!\r\n";
 
     ParsedData<
         /* String */ identification,
@@ -576,7 +576,7 @@ TEST_CASE_FIXTURE(LogFixture, "all_present() should reflect presence of all requ
   SUBCASE("Missing a requested field -> false") {
     const auto& msg = "/AAA5MTR\r\n"
                       "\r\n"
-                      "!";
+                      "!\r\n";
 
     ParsedData<
         /* String */ identification,
@@ -592,7 +592,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should report last dataline not CRLF terminated")
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(00.123*kW)" // no CRLF before '!'
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -601,11 +601,11 @@ TEST_CASE_FIXTURE(LogFixture, "Should report last dataline not CRLF terminated")
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Last dataline not CRLF terminated"));
+  REQUIRE(contains("Last dataline not CRLF terminated"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Doesn't crash for a small packet") {
-  const auto& msg = "/!";
+  const auto& msg = "/!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -617,7 +617,7 @@ TEST_CASE_FIXTURE(LogFixture, "Doesn't crash for a small packet") {
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Doesn't crash for a small packet 2") {
-  const auto& msg = "/a!";
+  const auto& msg = "/a!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -626,24 +626,24 @@ TEST_CASE_FIXTURE(LogFixture, "Doesn't crash for a small packet 2") {
 
   auto res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Last dataline not CRLF terminated"));
+  REQUIRE(contains("Last dataline not CRLF terminated"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Trailing characters on data line") {
   const auto& msg = "/AAA5MTR\r\n\r\n"
                     "1-0:1.7.0(00.123*kW) trailing\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Trailing characters on data line"));
-  REQUIRE(log.contains(" trailing"));
+  REQUIRE(contains("Trailing characters on data line"));
+  REQUIRE(contains(" trailing"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Unknown field ignored when unknown_error is false") {
   const auto& msg = "/AAA5MTR\r\n\r\n"
                     "1-0:2.7.0(00.000*kW)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData</*String*/ identification> data;
   auto res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE(res);
@@ -652,30 +652,30 @@ TEST_CASE_FIXTURE(LogFixture, "Unknown field ignored when unknown_error is false
 TEST_CASE_FIXTURE(LogFixture, "Missing unit when required") {
   const auto& msg = "/AAA5MTR\r\n\r\n"
                     "1-0:1.7.0(00.123)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing unit"));
-  REQUIRE(log.contains(")"));
+  REQUIRE(contains("Missing unit"));
+  REQUIRE(contains(")"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Unit present when not expected") {
   const auto& msg = "/AAA5MTR\r\n\r\n"
                     "0-0:96.7.21(00008*s)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData</*String*/ identification, /*uint32_t*/ electricity_failures> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Extra data"));
-  REQUIRE(log.contains("*s)"));
+  REQUIRE(contains("Extra data"));
+  REQUIRE(contains("*s)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Malformed packet that starts with ')'") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-3:0.2.8)40(\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -684,14 +684,14 @@ TEST_CASE_FIXTURE(LogFixture, "Malformed packet that starts with ')'") {
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Unexpected ')' symbol"));
+  REQUIRE(contains("Unexpected ')' symbol"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Non-digit in numeric part") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(00.A23*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<
       /* String */ identification,
@@ -700,39 +700,45 @@ TEST_CASE_FIXTURE(LogFixture, "Non-digit in numeric part") {
 
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing unit"));
-  REQUIRE(log.contains("A23*kW)"));
+  REQUIRE(contains("Missing unit"));
+  REQUIRE(contains("A23*kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "OBIS id empty line") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "garbage\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("OBIS id Empty"));
-  REQUIRE(log.contains("garbage"));
+  REQUIRE(contains("OBIS id Empty"));
+  REQUIRE(contains("garbage"));
 }
 
-TEST_CASE_FIXTURE(LogFixture, "Accepts LF-only line endings") {
-  const auto& msg = "/AAA5MTR\n"
-                    "\n"
-                    "1-0:1.7.0(00.123*kW)\n"
-                    "!";
-
-  ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
-  DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
-  REQUIRE(data.power_delivered == 0.123f);
+TEST_CASE_FIXTURE(LogFixture, "Requires CRLF in the identification, data lines and multiline values") {
+  for (const auto separator : {"\r", "\n", "\n\r"}) {
+    const std::string inputs[] = {
+        std::string("/ID") + separator + "1-0:1.7.0(0*kW)\r\n!\r\n",
+        std::string("/ID\r\n1-0:2.7.0(0*kW)") + separator + "1-0:1.7.0(0*kW)\r\n!\r\n",
+        std::string("/ID\r\n0-0:96.13.0(first") + separator + "second)\r\n!\r\n",
+    };
+    for (const auto& msg : inputs) {
+      CAPTURE(msg);
+      ParsedData<identification, power_delivered, message_long> data;
+      const auto telegram = DsmrUnencryptedTelegram::from_bytes(msg, false);
+      REQUIRE(telegram);
+      CHECK_FALSE(DsmrParser::parse(data, *telegram));
+    }
+  }
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Unit matching is case-insensitive") {
   const auto& msg = "/ABC5MTR\r\n"
                     "\r\n"
                     "1-0:1.8.1(000001.000*kwh)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ energy_delivered_tariff1> data;
   DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
@@ -743,7 +749,7 @@ TEST_CASE_FIXTURE(LogFixture, "Numeric without decimals is accepted (auto-padded
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(1*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
@@ -758,10 +764,10 @@ TEST_CASE_FIXTURE(LogFixture, "Can parse a dataline if it has a break in the mid
                     "0-0:96.13.0(303132333435363738393A3B3C3D3E3F303132333435363738393A3B3C3D3E3F\r\n"
                     "303132333435363738393A3B3C3D3E3F303132333435363738393A3B3C3D3E3F\r\n"
                     "303132333435363738393A3B3C3D3E3F)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<identification, gas_delivered_text, message_long> data;
-  DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
+  REQUIRE(DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false)));
   REQUIRE(data.gas_delivered_text == "(120517020000)(08)(60)(1)(0-1:24.2.1)(m3)\r\n(00124.477)");
   REQUIRE(data.message_long == "303132333435363738393A3B3C3D3E3F303132333435363738393A3B3C3D3E3F\r\n303132333435363738393A3B3C3D3E3F30313233343536373"
                                "8393A3B3C3D3E3F\r\n303132333435363738393A3B3C3D3E3F");
@@ -770,7 +776,7 @@ TEST_CASE_FIXTURE(LogFixture, "Can parse a dataline if it has a break in the mid
 TEST_CASE_FIXTURE(LogFixture, "Can parse a 0 value without a unit") {
   const auto& msg = "/KMP5 ZABF000000000000\r\n"
                     "0-1:24.2.1(000101000000W)(00000000.0000)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData<gas_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE(res);
@@ -780,19 +786,19 @@ TEST_CASE_FIXTURE(LogFixture, "Can parse a 0 value without a unit") {
 TEST_CASE_FIXTURE(LogFixture, "Whitespace after OBIS ID") {
   const auto& msg = "/KMP5 ZABF000000000000\r\n"
                     "0-1:24.2.1 (000101000000W)(00000000.0000)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData<gas_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /*unknown_error=*/true);
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing ("));
-  REQUIRE(log.contains(" (000101000000W)(00000000.0000)"));
+  REQUIRE(contains("Missing ("));
+  REQUIRE(contains(" (000101000000W)(00000000.0000)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Use integer fallback unit") {
   const auto& msg = "/KMP5 ZABF000000000000\r\n"
                     "0-1:24.2.1(230101120000W)(00012*dm3)\r\n"
                     "1-0:14.7.0(50000*mHz)\r\n"
-                    "!";
+                    "!\r\n";
   ParsedData<gas_delivered, frequency> data;
   DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /*unknown_error=*/true);
   REQUIRE(data.gas_delivered == 0.012f);
@@ -805,7 +811,7 @@ TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField works properly for a long arra
                     "230226063000W)(04.895*kW)(230401000000S)(230305181500W)(04.879*kW)(230501000000S)(230416094500S)(04.395*kW)(230601000000S)(230522084500S)("
                     "03.242*kW)(230701000000S)(230623053000S)(01.475*kW)(230801000000S)(230724060000S)(02.525*kW)(230901000000S)(230819174500S)(02.491*kW)("
                     "231001000000S)(230911063000S)(02.342*kW)(231101000000W)(231031234500W)(02.048*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<active_energy_import_maximum_demand_last_13_months> data;
   DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true);
@@ -817,7 +823,7 @@ TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField works properly for an empty ar
   const auto& msg = "/KMP5 ZABF000000000000\r\n"
                     "0-0:98.1.0(0)(garbage that will be skipped)\r\n"
                     "1-0:1.8.1(000001.000*kwh)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<active_energy_import_maximum_demand_last_13_months, energy_delivered_tariff1> data;
   DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true);
@@ -829,7 +835,7 @@ TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField works properly for an empty ar
 TEST_CASE_FIXTURE(LogFixture, "Should parse gas_delivered_gj field") {
   const auto& msg = "/identification\r\n"
                     "0-1:24.2.1(251129203200W)(3.829*GJ)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<gas_delivered_gj> data;
 
@@ -841,7 +847,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse gas_delivered_gj field") {
 TEST_CASE_FIXTURE(LogFixture, "Should parse hexified equipment_id field") {
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1(4530303632303030303134353034303239)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<equipment_id> data;
 
@@ -853,7 +859,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should parse hexified equipment_id field") {
 TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is when not hex encoded") {
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1(Some long string 32 bytes)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<equipment_id> data;
 
@@ -866,7 +872,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is for odd number of 
   // Odd length cannot be hex-decoded, so it is kept verbatim.
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1(45303)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<equipment_id> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true);
@@ -877,7 +883,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is for odd number of 
 TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is when lowercase hex digits are present") {
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1(4530303632303030303134353034303239aa)\r\n"
-                    "!";
+                    "!\r\n";
 
   // Lowercase letters are not treated as hex digits, so the value is kept verbatim.
   ParsedData<equipment_id> data;
@@ -889,7 +895,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is when lowercase hex
 TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is when decoded byte is not alphanumeric") {
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1(00)\r\n" // 0x00 is not a digit or uppercase letter
-                    "!";
+                    "!\r\n";
 
   ParsedData<equipment_id> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true);
@@ -900,7 +906,7 @@ TEST_CASE_FIXTURE(LogFixture, "Should keep equipment_id as-is when decoded byte 
 TEST_CASE_FIXTURE(LogFixture, "Should parse an empty equipment_id field") {
   const auto& msg = "/identification\r\n"
                     "0-0:96.1.1()\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<equipment_id> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true);
@@ -912,50 +918,50 @@ TEST_CASE_FIXTURE(LogFixture, "Missing opening parenthesis for numeric field") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing ( ''"));
+  REQUIRE(contains("Missing ( ''"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Non-digit in integer part of numeric field") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(A0.123*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Invalid number"));
-  REQUIRE(log.contains("A0.123*kW)"));
+  REQUIRE(contains("Invalid number"));
+  REQUIRE(contains("A0.123*kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Unit too short for numeric field") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.8.1(000001.000*kW)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ energy_delivered_tariff1> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Missing unit"));
-  REQUIRE(log.contains("kW)"));
+  REQUIRE(contains("Missing unit"));
+  REQUIRE(contains("kW)"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "Nested opening parenthesis") {
   const auto& msg = "/AAA5MTR\r\n"
                     "\r\n"
                     "1-0:1.7.0(0(0.123*kW))\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData</*String*/ identification, /*FixedValue*/ power_delivered> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));
   REQUIRE_FALSE(res);
-  REQUIRE(log.contains("Unexpected '(' symbol"));
+  REQUIRE(contains("Unexpected '(' symbol"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "ParsedData without any fields") {
@@ -964,7 +970,7 @@ TEST_CASE_FIXTURE(LogFixture, "ParsedData without any fields") {
                     "1-0:1.8.1(000671.578*kWh)\r\n"
                     "1-0:1.8.2(000842.472*kWh)\r\n"
                     "1-0:2.8.1(000000.000*kWh)\r\n"
-                    "!";
+                    "!\r\n";
 
   ParsedData<> data;
   const auto& res = DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false));

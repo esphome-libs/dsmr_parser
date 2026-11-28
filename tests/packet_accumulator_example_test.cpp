@@ -18,7 +18,7 @@ using MyParsedData = ParsedData</* String */ identification,
 
 TEST_CASE_FIXTURE(LogFixture, "PacketAccumulator example") {
   // Buffer to store the incoming bytes.
-  // This Buffer must be large enough to hold the full DSMR message.
+  // The buffer must hold the full DSMR message, including the final CRLF.
   // Advice: define the Buffer as a global variable, to avoid using stack and heap memory.
   std::array<uint8_t, 4000> buffer;
 
@@ -30,7 +30,7 @@ TEST_CASE_FIXTURE(LogFixture, "PacketAccumulator example") {
                                   "0-0:1.0.0(150117185916W)\r\n"
                                   "0-0:96.1.1(0000000000000000000000000000000000)\r\n"
                                   "1-0:1.8.1(000671.578*kWh)\r\n"
-                                  "!60e5"
+                                  "!60e5\r\n"
                                   "garbage after"
                                   "/KFM5KAIFA-METER\r\n"
                                   "\r\n"
@@ -38,7 +38,7 @@ TEST_CASE_FIXTURE(LogFixture, "PacketAccumulator example") {
                                   "0-0:1.0.0(150117185916W)\r\n"
                                   "0-0:96.1.1(0000000000000000000000000000000000)\r\n"
                                   "1-0:1.8.1(000671.578*kWh)\r\n"
-                                  "!60e5";
+                                  "!60e5\r\n";
 
   // This class is used to receive the message from the P1 port.
   // It retrieves bytes from the UART and finds a DSMR message and optionally checks the CRC.

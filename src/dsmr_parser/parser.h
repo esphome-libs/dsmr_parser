@@ -229,60 +229,42 @@ public:
   template <typename... Ts>
   static bool parse(ParsedData<Ts...>& data, DsmrUnencryptedTelegram telegram, bool unknown_error = false) {
     // Strip leading '/' and trailing '!'
-    auto input = telegram.content_without_crc().substr(1, telegram.content_without_crc().size() - 2);
-
-    size_t pos = 0;
+    const auto body = telegram.content_without_crc();
+    const auto input = body.substr(1, body.size() - 2);
     size_t line_start = 0;
-
-    // Parse ID line
-    while (pos < input.size()) {
-      if (input[pos] == '\r' || input[pos] == '\n') {
-        auto res = data.parse_line(ObisId(255, 255, 255, 255, 255, 255), input.substr(line_start, pos - line_start));
-        if (!res)
-          return false;
-        line_start = ++pos;
-        break;
-      }
-      ++pos;
-    }
-
-    // Parse data lines — track brackets to handle multi-line values
-    // and double brackets like ((ER11))
     bool open_bracket = false;
-    while (pos < input.size()) {
-      char c = input[pos];
-      char nc = (pos + 1 < input.size()) ? input[pos + 1] : '\0';
 
-      if ((c == '(' && nc == '(') || (c == ')' && nc == ')')) {
-        ++pos;
-        c = nc;
-      }
-
-      if (c == '(') {
-        if (open_bracket) {
-          Logger::log(LogLevel::ERROR, "Unexpected '(' symbol");
+    for (size_t pos = 0; pos < input.size(); ++pos) {
+      const char c = input[pos];
+      if (c == '\r' || c == '\n') {
+        if (!input.substr(pos).starts_with("\r\n")) {
+          Logger::log(LogLevel::ERROR, "Expected CRLF line separator");
           return false;
         }
-        open_bracket = true;
-      } else if (c == ')') {
-        if (!open_bracket) {
-          Logger::log(LogLevel::ERROR, "Unexpected ')' symbol");
-          return false;
-        }
-        open_bracket = false;
-      } else if (c == '\r' || c == '\n') {
-        bool continuation = open_bracket || ((input.size() - pos > 2) && (input[pos + 1] == '(' || input[pos + 2] == '('));
-        if (!continuation) {
-          if (!parse_line(data, input.substr(line_start, pos - line_start), unknown_error))
+        const auto line = input.substr(line_start, pos - line_start);
+        ++pos; // Consume the LF with the CR.
+        if (line_start == 0) {
+          if (!data.parse_line(ObisId(255, 255, 255, 255, 255, 255), line))
             return false;
-          line_start = pos + 1;
+        } else if (open_bracket || input.substr(pos + 1).starts_with('(')) {
+          continue; // A value continues on the next physical line.
+        } else if (!parse_line(data, line, unknown_error)) {
+          return false;
         }
+        line_start = pos + 1;
+      } else if (line_start != 0 && (c == '(' || c == ')')) {
+        const bool opening = c == '(';
+        if (open_bracket == opening) {
+          Logger::log(LogLevel::ERROR, "Unexpected '%c' symbol", c);
+          return false;
+        }
+        open_bracket = opening;
+        if (input.substr(pos + 1).starts_with(c))
+          ++pos; // Treat doubled brackets as one, as in ((ER11)).
       }
-
-      ++pos;
     }
 
-    if (pos != line_start) {
+    if (line_start != input.size()) {
       Logger::log(LogLevel::ERROR, "Last dataline not CRLF terminated");
       return false;
     }

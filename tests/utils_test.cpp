@@ -11,51 +11,65 @@ namespace {
 constexpr std::string_view kTelegramBody = "/some !";
 constexpr std::string_view kValidCrc = "a3D4";
 
-std::string telegram_with_crc(std::string_view crc) {
+std::string make_telegram(std::string_view crc) {
   std::string s(kTelegramBody);
   s.append(crc);
+  s.append("\r\n");
   return s;
 }
 
 } // namespace
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram::from_bytes returns nullopt when telegram does not start with '/'") {
-  const auto result = DsmrUnencryptedTelegram::from_bytes("XAAA\r\n!", false);
+  const auto result = DsmrUnencryptedTelegram::from_bytes("XAAA\r\n!\r\n", false);
   CHECK(!result.has_value());
-  CHECK(log.contains("does not start with"));
+  CHECK(contains("does not start with"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram::from_bytes returns nullopt when telegram has no '!'") {
-  const auto result = DsmrUnencryptedTelegram::from_bytes("/AAA\r\nfoo", false);
+  const auto result = DsmrUnencryptedTelegram::from_bytes("/AAA\r\nfoo\r\n", false);
   CHECK(!result.has_value());
-  CHECK(log.contains("does not end with"));
+  CHECK(contains("missing '!'"));
 }
 
-TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram without CRC suffix: full_content equals content_without_crc") {
-  const auto result = DsmrUnencryptedTelegram::from_bytes(kTelegramBody, false);
-  REQUIRE(result.has_value());
-  CHECK(result->full_content() == kTelegramBody);
-  CHECK(result->content_without_crc() == kTelegramBody);
-}
-
-TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with CRC suffix (no crc check): full_content includes CRC, content_without_crc strips it") {
-  const std::string input = telegram_with_crc(kValidCrc);
+TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram includes the final CRLF when there is no CRC") {
+  const auto input = make_telegram("");
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, false);
   REQUIRE(result.has_value());
   CHECK(result->full_content() == input);
   CHECK(result->content_without_crc() == kTelegramBody);
 }
 
-TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with trailing bytes beyond CRC keeps only body + 4 CRC chars in full_content") {
-  const std::string input = telegram_with_crc(kValidCrc) + "\r\n";
+TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram preserves the CRC when verification is disabled") {
+  const auto input = make_telegram("0000");
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, false);
   REQUIRE(result.has_value());
-  CHECK(result->full_content() == telegram_with_crc(kValidCrc));
+  CHECK(result->full_content() == input);
   CHECK(result->content_without_crc() == kTelegramBody);
 }
 
+TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram rejects bytes after the final CRLF") {
+  for (const auto extra : {"x", "\r\n", "/next!\r\n"}) {
+    CAPTURE(std::string_view(extra));
+    const auto without_crc = make_telegram("") + extra;
+    const auto with_crc = make_telegram(kValidCrc) + extra;
+    CHECK_FALSE(DsmrUnencryptedTelegram::from_bytes(without_crc, false));
+    CHECK_FALSE(DsmrUnencryptedTelegram::from_bytes(with_crc, false));
+    CHECK_FALSE(DsmrUnencryptedTelegram::from_bytes(with_crc, true));
+  }
+}
+
+TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram requires a complete CRLF immediately after '!' or the four CRC characters") {
+  for (const auto suffix : {"", "\r", "\n", "\n\r", "a3D4", "a3D4\r", "a3D4\n", "a3D4\n\r", "a3\r\n", "a3D45\r\n", "\rXXX\r\n"}) {
+    CAPTURE(suffix);
+    const auto input = std::string(kTelegramBody) + suffix;
+    CHECK_FALSE(DsmrUnencryptedTelegram::from_bytes(input, false));
+    CHECK_FALSE(DsmrUnencryptedTelegram::from_bytes(input, true));
+  }
+}
+
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with valid CRC and crc_check=true succeeds") {
-  const std::string input = telegram_with_crc(kValidCrc);
+  const std::string input = make_telegram(kValidCrc);
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, true);
   REQUIRE(result.has_value());
   CHECK(result->full_content() == input);
@@ -63,27 +77,28 @@ TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with valid CRC and crc_ch
 }
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with invalid CRC and crc_check=true fails") {
-  const std::string input = telegram_with_crc("0000");
+  const std::string input = make_telegram("0000");
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, true);
   CHECK(!result.has_value());
-  CHECK(log.contains("CRC mismatch"));
+  CHECK(contains("CRC mismatch"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with non-hex CRC characters and crc_check=true fails") {
-  const std::string input = telegram_with_crc("ZZZZ");
+  const std::string input = make_telegram("ZZZZ");
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, true);
   CHECK(!result.has_value());
-  CHECK(log.contains("Incorrect CRC character"));
+  CHECK(contains("Incorrect CRC character"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram with crc_check=true but no CRC bytes fails") {
-  const auto result = DsmrUnencryptedTelegram::from_bytes(kTelegramBody, true);
+  const auto input = make_telegram("");
+  const auto result = DsmrUnencryptedTelegram::from_bytes(input, true);
   CHECK(!result.has_value());
-  CHECK(log.contains("not have enough bytes for CRC"));
+  CHECK(contains("not have enough bytes for CRC"));
 }
 
 TEST_CASE_FIXTURE(LogFixture, "DsmrUnencryptedTelegram accepts lowercase hex CRC") {
-  const std::string input = telegram_with_crc("a3d4");
+  const std::string input = make_telegram("a3d4");
   const auto result = DsmrUnencryptedTelegram::from_bytes(input, true);
   REQUIRE(result.has_value());
   CHECK(result->content_without_crc() == kTelegramBody);

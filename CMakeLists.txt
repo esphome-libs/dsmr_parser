@@ -9,10 +9,10 @@ enable_testing()
 include(FetchContent)
 
 # doctest
-FetchContent_Declare(
-  doctest
-  GIT_REPOSITORY https://github.com/doctest/doctest
-  GIT_TAG v2.5.0)
+FetchContent_Declare(doctest
+                     GIT_REPOSITORY https://github.com/doctest/doctest
+                     GIT_TAG v2.5.3
+                     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(doctest)
 include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
 
@@ -20,26 +20,25 @@ include("${doctest_SOURCE_DIR}/scripts/cmake/doctest.cmake")
 set(ENABLE_PROGRAMS OFF CACHE INTERNAL "")
 set(ENABLE_TESTING OFF CACHE INTERNAL "")
 set(MBEDTLS_FATAL_WARNINGS OFF CACHE INTERNAL "")
-FetchContent_Declare(
-  mbedtls
-  GIT_REPOSITORY https://github.com/Mbed-TLS/mbedtls
-  GIT_TAG v3.6.5)
+FetchContent_Declare(mbedtls
+                     GIT_REPOSITORY https://github.com/Mbed-TLS/mbedtls
+                     GIT_TAG v3.6.5
+                     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(mbedtls)
 
 # bearssl
-FetchContent_Populate(
-  bearssl
-  GIT_REPOSITORY https://bearssl.org/git/BearSSL
-  GIT_TAG v0.6)
+FetchContent_Populate(bearssl
+                      GIT_REPOSITORY https://bearssl.org/git/BearSSL
+                      GIT_TAG v0.6
+                      GIT_SHALLOW TRUE)
 file(GLOB_RECURSE bearssl_sources CONFIGURE_DEPENDS "${bearssl_SOURCE_DIR}/src/*.c")
 add_library(bearssl STATIC ${bearssl_sources})
 target_include_directories(bearssl SYSTEM PUBLIC "${bearssl_SOURCE_DIR}/inc" PRIVATE "${bearssl_SOURCE_DIR}/src")
 
 # cmake_template for warnings and sanitizers
-FetchContent_Populate(
-  cmake_template
-  GIT_REPOSITORY https://github.com/cpp-best-practices/cmake_template
-  GIT_TAG a3971f5b4588a5f57a44317a0f7e29827add13f1)
+FetchContent_Populate(cmake_template
+                      GIT_REPOSITORY https://github.com/cpp-best-practices/cmake_template
+                      GIT_TAG a3971f5b4588a5f57a44317a0f7e29827add13f1)
 include(${cmake_template_SOURCE_DIR}/cmake/CompilerWarnings.cmake)
 include(${cmake_template_SOURCE_DIR}/cmake/Sanitizers.cmake)
 
@@ -56,6 +55,11 @@ doctest_discover_tests(dsmr_parser_test)
 # enable warnings
 add_library(dsmr_parser_test_warnings INTERFACE)
 myproject_set_project_warnings(dsmr_parser_test_warnings ON "" "" "" "")
+if(NOT MSVC)
+  # We use `vsnprintf(buffer.data(), buffer.size(), fmt, args);` inside logging function.
+  # Thus this warning is a false positive.
+  target_compile_options(dsmr_parser_test_warnings INTERFACE -Wno-format-nonliteral)
+endif()
 target_link_libraries(dsmr_parser_test PRIVATE dsmr_parser_test_warnings)
 
 # enable sanitizers: address, leak, undefined behaviour

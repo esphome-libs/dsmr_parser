@@ -6,9 +6,6 @@
 #include <functional>
 #include <optional>
 #include <string_view>
-#if defined(_MSC_VER)
-#include <sal.h>
-#endif
 
 namespace dsmr_parser {
 
@@ -77,25 +74,26 @@ private:
   inline static std::function<void(LogLevel log_level, const char* fmt, va_list args)> _log_function = [](LogLevel, const char*, va_list) {};
 };
 
-// Represents an unencrypted DSMR telegram that starts with '/' and ends with '!' with CRC (optional) at the end.
+// An unencrypted DSMR telegram starts with '/' and ends with '!', an optional four-character CRC, and CRLF.
 // Example:
 //  "/AAA5MTR\r\n"
 //  "\r\n"
 //  "1-0:1.7.0(00.100*kW)\r\n"
 //  "1-0:1.7.0(00.200*kW)\r\n"
-//  "!ABCD";
+//  "!ABCD\r\n";
 class DsmrUnencryptedTelegram final {
   std::string_view data;
-  bool has_crc_suffix_;
-  explicit DsmrUnencryptedTelegram(std::string_view telegram, bool has_crc_suffix) : data(telegram), has_crc_suffix_(has_crc_suffix) {}
+  std::size_t body_size_;
+  explicit DsmrUnencryptedTelegram(std::string_view telegram, std::size_t body_size) : data(telegram), body_size_(body_size) {}
 
 public:
-  // Returns the telegram including the 4 CRC characters at the end if they were present in the input passed to from_bytes.
+  // Includes the optional CRC and the final CRLF.
   std::string_view full_content() const { return data; }
 
-  // Returns the telegram content without the trailing 4 CRC characters (ends with '!').
-  std::string_view content_without_crc() const { return has_crc_suffix_ ? data.substr(0, data.size() - 4) : data; }
+  // Returns the bytes covered by the CRC, from '/' through '!'.
+  std::string_view content_without_crc() const { return data.substr(0, body_size_); }
 
+  // Expects exactly one complete telegram, including its terminating CRLF.
   static std::optional<DsmrUnencryptedTelegram> from_bytes(std::string_view telegram, const bool crc_check) {
     if (!telegram.starts_with('/')) {
       Logger::log(LogLevel::DEBUG, "Telegram does not start with '/'");
@@ -104,36 +102,40 @@ public:
 
     const auto end_pos = telegram.find('!');
     if (end_pos == std::string_view::npos) {
-      Logger::log(LogLevel::DEBUG, "Telegram does not end with '!'");
+      Logger::log(LogLevel::DEBUG, "Telegram is missing '!'");
       return std::nullopt;
     }
 
-    const bool has_crc_suffix = end_pos + 5 <= telegram.size();
-
-    if (!crc_check) {
-      if (has_crc_suffix) {
-        return DsmrUnencryptedTelegram(telegram.substr(0, end_pos + 5), true);
-      }
-      return DsmrUnencryptedTelegram(telegram.substr(0, end_pos + 1), false);
+    const auto body_size = end_pos + 1;
+    const auto suffix = telegram.substr(body_size);
+    const auto crc_size = suffix.find_first_of("\r\n");
+    if ((crc_size != 0 && crc_size != 4) || suffix.substr(crc_size) != "\r\n") {
+      Logger::log(LogLevel::DEBUG, "Telegram must end with CRLF after '!' or four CRC characters");
+      return std::nullopt;
     }
 
-    if (!has_crc_suffix) {
+    const DsmrUnencryptedTelegram result(telegram, body_size);
+    if (!crc_check) {
+      return result;
+    }
+
+    if (crc_size == 0) {
       Logger::log(LogLevel::DEBUG, "Telegram does not have enough bytes for CRC after '!'");
       return std::nullopt;
     }
 
-    const auto crc_of_telegram = to_crc(telegram.substr(end_pos + 1, 4));
+    const auto crc_of_telegram = to_crc(suffix.substr(0, crc_size));
     if (!crc_of_telegram) {
       return std::nullopt;
     }
 
-    const auto calculated_crc = calculate_crc16(telegram.substr(0, end_pos + 1));
+    const auto calculated_crc = calculate_crc16(result.content_without_crc());
     if (calculated_crc != *crc_of_telegram) {
       Logger::log(LogLevel::DEBUG, "CRC mismatch: received 0x%04X, calculated 0x%04X", *crc_of_telegram, calculated_crc);
       return std::nullopt;
     }
 
-    return DsmrUnencryptedTelegram(telegram.substr(0, end_pos + 5), true);
+    return result;
   }
 
 private:

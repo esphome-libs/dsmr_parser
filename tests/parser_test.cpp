@@ -833,7 +833,6 @@ TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField works properly for an empty ar
 }
 
 TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField with a count but no records is not present") {
-  // Sent by a Siconia XT211 (Belgium, ORES): https://github.com/esphome/esphome/issues/23838
   const auto& msg = "/KMP5 ZABF000000000000\r\n"
                     "0-0:98.1.0(13)\r\n"
                     "1-0:1.8.1(000001.000*kwh)\r\n"

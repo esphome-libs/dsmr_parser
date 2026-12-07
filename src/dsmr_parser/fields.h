@@ -209,8 +209,7 @@ struct AveragedFixedField : public FixedField<T, _unit, _int_unit> {
       return std::string_view{};
     }
 
-    // Some meters (e.g. Siconia XT211) send only the count, with no records.
-    // Report the field as absent instead of failing the whole telegram.
+    // Siconia XT211 sends only the count, with no records.
     if (res->empty()) {
       static_cast<T*>(this)->present() = false;
       return res;

@@ -209,6 +209,12 @@ struct AveragedFixedField : public FixedField<T, _unit, _int_unit> {
       return std::string_view{};
     }
 
+    // Siconia XT211 sends only the count, with no records.
+    if (res->empty()) {
+      static_cast<T*>(this)->present() = false;
+      return res;
+    }
+
     std::string_view sv;
     res = parse_string(sv, 1, 20, *res);
     if (!res)

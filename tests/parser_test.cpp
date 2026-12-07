@@ -832,6 +832,20 @@ TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField works properly for an empty ar
   REQUIRE(data.energy_delivered_tariff1.val() == 1.0f);
 }
 
+TEST_CASE_FIXTURE(LogFixture, "AveragedFixedField with a count but no records is not present") {
+  const auto& msg = "/KMP5 ZABF000000000000\r\n"
+                    "0-0:98.1.0(13)\r\n"
+                    "1-0:1.8.1(000001.000*kwh)\r\n"
+                    "!\r\n";
+
+  ParsedData<active_energy_import_maximum_demand_last_13_months, energy_delivered_tariff1> data;
+  REQUIRE(DsmrParser::parse(data, *DsmrUnencryptedTelegram::from_bytes(msg, false), /* unknown_error */ true));
+
+  REQUIRE_FALSE(data.active_energy_import_maximum_demand_last_13_months_present);
+  REQUIRE(data.energy_delivered_tariff1_present);
+  REQUIRE(data.energy_delivered_tariff1.val() == 1.0f);
+}
+
 TEST_CASE_FIXTURE(LogFixture, "Should parse gas_delivered_gj field") {
   const auto& msg = "/identification\r\n"
                     "0-1:24.2.1(251129203200W)(3.829*GJ)\r\n"
